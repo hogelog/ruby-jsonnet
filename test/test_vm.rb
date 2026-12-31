@@ -567,6 +567,17 @@ local myvar = "myvar";
     end
   end
 
+  test "Jsonnet::VM#fmt_pad_arrays pads only arrays" do
+    vm = Jsonnet::VM.new
+    vm.fmt_pad_arrays = true
+    vm.fmt_pad_objects = false
+    assert_equal "{a: [ 1, 2 ]}\n", vm.format('{a: [1, 2]}')
+
+    vm.fmt_pad_arrays = false
+    vm.fmt_pad_objects = true
+    assert_equal "{ a: [1, 2] }\n", vm.format('{a: [1, 2]}')
+  end
+
   test "Jsonnet::VM#fmt_file raises FormatError on error" do
     vm = Jsonnet::VM.new
     with_example_file('{foo: }') do |fname|

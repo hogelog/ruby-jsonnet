@@ -324,7 +324,7 @@ static VALUE
 vm_set_fmt_pad_arrays(VALUE self, VALUE val)
 {
     struct jsonnet_vm_wrap *vm = rubyjsonnet_obj_to_vm(self);
-    jsonnet_fmt_pad_objects(vm->vm, RTEST(val) ? 1 : 0);
+    jsonnet_fmt_pad_arrays(vm->vm, RTEST(val) ? 1 : 0);
     return val;
 }
 
