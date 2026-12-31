@@ -186,7 +186,7 @@ native_callback_entrypoint(void *data, const struct JsonnetJsonValue *const *arg
     int state = 0;
 
     struct native_callback_ctx *const ctx = (struct native_callback_ctx *)data;
-    struct JsonnetVm *const vm = rubyjsonnet_obj_to_vm(ctx->vm)->vm;
+    struct JsonnetVm *const vm = ctx->vm;
     VALUE result, args = rb_ary_tmp_new(ctx->arity + 1);
 
     rb_ary_push(args, ctx->callback);
@@ -241,7 +241,7 @@ vm_register_native_callback(VALUE self, VALUE name, VALUE callback, VALUE params
     ctx = RB_ALLOC_N(struct native_callback_ctx, 1);
     ctx->callback = callback;
     ctx->arity = cstr_params.len;
-    ctx->vm = self;
+    ctx->vm = vm->vm;
     jsonnet_native_callback(vm->vm, rb_id2name(RB_SYM2ID(name)), native_callback_entrypoint, ctx,
 			    cstr_params.buf);
 

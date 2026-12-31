@@ -9,7 +9,7 @@ extern const rb_data_type_t jsonnet_vm_type;
 struct native_callback_ctx {
     VALUE callback;
     long arity;
-    VALUE vm;
+    struct JsonnetVm *vm;
 };
 
 struct jsonnet_vm_wrap {
